@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Quiz — Cosmos</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       BACKGROUND LAYERS
+  ============================================== -->
+
+  <!-- Canvas: animated star field -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Floating math symbols (JS populates these) -->
+  <div class="floating-symbols" id="floatSymbols"></div>
+
+  <!-- Soft nebula glow blobs -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- =============================================
+       TOAST NOTIFICATION (top of screen)
+  ============================================== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- =============================================
+       MAIN QUIZ CARD
+  ============================================== -->
+  <div class="quiz-card">
+
+    <!-- Header -->
+    <div class="quiz-header">
+      <span class="icon">🧮</span>
+      <h1>Math Quiz</h1>
+      <p>10 Questions &middot; 60 Seconds Each</p>
+    </div>
+
+    <!-- ==========================================
+         QUESTION VIEW
+    =========================================== -->
+    <div id="quizBody">
+
+      <!-- Progress Bar -->
+      <div class="progress-section">
+        <div class="progress-meta">
+          <span id="progressText">Question 1 / 10</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Countdown Timer (SVG ring) -->
+      <div class="timer-row">
+        <span class="timer-label">Time Left</span>
+        <div class="timer-ring-wrap">
+          <svg viewBox="0 0 52 52" width="52" height="52">
+            <circle class="timer-ring-bg" cx="26" cy="26" r="22" />
+            <circle class="timer-ring-arc" id="timerArc"  cx="26" cy="26" r="22" />
+          </svg>
+          <div class="timer-num" id="timerNum">60</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Question Text -->
+      <p class="question-text" id="questionText">Loading&hellip;</p>
+
+      <!-- Answer Options (JS builds these) -->
+      <div class="options-grid" id="optionsGrid"></div>
+
+    </div><!-- /quizBody -->
+
+    <!-- ==========================================
+         RESULT VIEW (hidden until quiz ends)
+    =========================================== -->
+    <div class="result-screen" id="resultScreen">
+
+      <!-- Big icon -->
+      <span class="result-icon" id="resultIcon">🏆</span>
+      <div class="result-title">Quiz Complete</div>
+
+      <!-- Animated score ring -->
+      <div class="score-ring-wrap">
+        <svg viewBox="0 0 140 140" width="140" height="140">
+          <defs>
+            <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"   stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+          </defs>
+          <circle class="score-ring-bg"  cx="70" cy="70" r="55" />
+          <circle class="score-ring-arc" id="scoreArc" cx="70" cy="70" r="55" />
+        </svg>
+        <div class="score-num-wrap">
+          <div class="score-big" id="scoreBig">0</div>
+          <div class="score-of">out of 10</div>
+        </div>
+      </div>
+
+      <!-- Pass / Fail Message -->
+      <div class="result-msg" id="resultMsg"></div>
+
+      <!-- Stats: Correct / Wrong / Percentage -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val green" id="statCorrect">0</div>
+          <div class="stat-label">Correct</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val red" id="statWrong">0</div>
+          <div class="stat-label">Wrong</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val gold" id="statPct">0%</div>
+          <div class="stat-label">Score</div>
+        </div>
+      </div>
+
+      <!-- Restart Button -->
+      <button class="restart-btn" id="restartBtn">&#8635; PLAY AGAIN</button>
+
+    </div><!-- /resultScreen -->
+
+  </div><!-- /quiz-card -->
+
+  <!-- External JavaScript -->
+<script src="script.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,657 @@
+/* ================================================================
+   MATH QUIZ — style.css
+   Cosmic dark theme with animated backgrounds & glowing effects
+   ================================================================ */
+
+/* ---------------------------------------------------------------
+   CSS VARIABLES
+--------------------------------------------------------------- */
+:root {
+  --bg-deep:     #050a18;
+  --bg-mid:      #0d1635;
+  --card-bg:     rgba(13, 22, 53, 0.85);
+  --blue:        #3b82f6;
+  --cyan:        #06b6d4;
+  --gold:        #f59e0b;
+  --green:       #22c55e;
+  --red:         #ef4444;
+  --purple:      #a78bfa;
+  --text:        #e2e8f0;
+  --text-dim:    #94a3b8;
+  --border:      rgba(59, 130, 246, 0.25);
+  --glow-blue:   0 0 20px rgba(59,130,246,0.5),  0 0 40px rgba(59,130,246,0.2);
+  --glow-green:  0 0 20px rgba(34,197,94,0.55),  0 0 40px rgba(34,197,94,0.15);
+  --glow-red:    0 0 20px rgba(239,68,68,0.55),  0 0 40px rgba(239,68,68,0.15);
+  --glow-gold:   0 0 20px rgba(245,158,11,0.55), 0 0 40px rgba(245,158,11,0.15);
+}
+
+/* ---------------------------------------------------------------
+   RESET & BASE
+--------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------------------------------
+   BACKGROUND — Star canvas
+--------------------------------------------------------------- */
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------
+   BACKGROUND — Floating math symbols
+--------------------------------------------------------------- */
+.floating-symbols {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Each symbol spawned by JS */
+.sym {
+  position: absolute;
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  opacity: 0;
+  text-shadow: 0 0 12px currentColor;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+  10%  { opacity: 0.18; }
+  90%  { opacity: 0.10; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ---------------------------------------------------------------
+   BACKGROUND — Nebula glow blobs
+--------------------------------------------------------------- */
+.nebula {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+  animation: nebulaDrift ease-in-out infinite alternate;
+}
+
+.nebula-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(59,130,246,0.14) 0%, transparent 70%);
+  top: -150px; left: -150px;
+  animation-duration: 22s;
+}
+
+.nebula-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(6,182,212,0.11) 0%, transparent 70%);
+  bottom: -120px; right: -120px;
+  animation-duration: 18s;
+  animation-delay: -9s;
+}
+
+.nebula-3 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(167,139,250,0.09) 0%, transparent 70%);
+  top: 40%; left: 35%;
+  animation-duration: 26s;
+  animation-delay: -5s;
+}
+
+@keyframes nebulaDrift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 30px) scale(1.1); }
+}
+
+/* ---------------------------------------------------------------
+   QUIZ CARD
+--------------------------------------------------------------- */
+.quiz-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 660px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px 44px 44px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 8px 48px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Top accent line */
+.quiz-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 24px; right: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue), var(--cyan), transparent);
+  border-radius: 0 0 2px 2px;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(32px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------------------------------------------------------------
+   HEADER
+--------------------------------------------------------------- */
+.quiz-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.quiz-header .icon {
+  font-size: 2.8rem;
+  display: block;
+  margin-bottom: 8px;
+  animation: iconPulse 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.7));
+}
+
+@keyframes iconPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%       { transform: scale(1.08) rotate(5deg); }
+}
+
+.quiz-header h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #e2e8f0 30%, var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
+
+.quiz-header p {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  letter-spacing: 1px;
+}
+
+/* ---------------------------------------------------------------
+   PROGRESS BAR
+--------------------------------------------------------------- */
+.progress-section {
+  margin-bottom: 24px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.progress-meta span:last-child {
+  color: var(--cyan);
+  font-weight: 500;
+}
+
+.progress-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+  width: 0%;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------------------------------------------------------------
+   TIMER
+--------------------------------------------------------------- */
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.timer-label {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.timer-ring-wrap {
+  position: relative;
+  width: 52px;
+  height: 52px;
+}
+
+.timer-ring-wrap svg {
+  position: absolute;
+  top: 0; left: 0;
+  transform: rotate(-90deg);
+}
+
+/* Background ring track */
+.timer-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 3;
+}
+
+/* Animated foreground arc */
+.timer-ring-arc {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 138.2;   /* 2π × 22 */
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear, stroke 0.4s;
+  filter: drop-shadow(0 0 4px var(--cyan));
+}
+
+.timer-ring-arc.urgent {
+  stroke: var(--red);
+  filter: drop-shadow(0 0 6px var(--red));
+}
+
+/* Number in the centre */
+.timer-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cyan);
+  transition: color 0.4s;
+}
+
+.timer-num.urgent {
+  color: var(--red);
+}
+
+/* ---------------------------------------------------------------
+   DIVIDER
+--------------------------------------------------------------- */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 20px 0 24px;
+}
+
+/* ---------------------------------------------------------------
+   QUESTION TEXT
+--------------------------------------------------------------- */
+.question-text {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 28px;
+  min-height: 56px;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 12px 12px 0;
+  animation: fadeSlide 0.4s ease both;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------------------------------------------------------------
+   OPTION BUTTONS
+--------------------------------------------------------------- */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.opt-btn {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 14px;
+  padding: 16px 18px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
+
+  /* Staggered entrance animation */
+  animation: optIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.opt-btn:nth-child(1) { animation-delay: 0.05s; }
+.opt-btn:nth-child(2) { animation-delay: 0.10s; }
+.opt-btn:nth-child(3) { animation-delay: 0.15s; }
+.opt-btn:nth-child(4) { animation-delay: 0.20s; }
+
+@keyframes optIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Shimmer overlay on hover */
+.opt-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(59,130,246,0.12), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+  border-radius: inherit;
+}
+
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: rgba(59, 130, 246, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.25);
+}
+
+.opt-btn:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+/* Correct answer → green glow */
+.opt-btn.correct {
+  background: rgba(34, 197, 94, 0.15) !important;
+  border-color: var(--green) !important;
+  color: #86efac !important;
+  box-shadow: var(--glow-green) !important;
+  transform: scale(1.03) !important;
+}
+
+/* Wrong answer → red glow */
+.opt-btn.wrong {
+  background: rgba(239, 68, 68, 0.15) !important;
+  border-color: var(--red) !important;
+  color: #fca5a5 !important;
+  box-shadow: var(--glow-red) !important;
+}
+
+.opt-btn:disabled {
+  cursor: not-allowed;
+}
+
+/* Letter badge (A / B / C / D) */
+.opt-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(59, 130, 246, 0.2);
+  font-family: 'Orbitron', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--cyan);
+  margin-right: 10px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.opt-inner {
+  display: flex;
+  align-items: center;
+}
+
+/* ---------------------------------------------------------------
+   TOAST NOTIFICATION
+--------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-80px);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  backdrop-filter: blur(16px);
+  z-index: 200;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.toast.show       { transform: translateX(-50%) translateY(0); }
+.toast.correct-t  { border-color: var(--green);  color: #86efac; box-shadow: var(--glow-green); }
+.toast.wrong-t    { border-color: var(--red);    color: #fca5a5; box-shadow: var(--glow-red);   }
+.toast.time-t     { border-color: var(--gold);   color: #fde68a; box-shadow: var(--glow-gold);  }
+
+/* ---------------------------------------------------------------
+   RESULT SCREEN
+--------------------------------------------------------------- */
+.result-screen {
+  display: none;
+  text-align: center;
+  animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Emoji icon */
+.result-icon {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 10px;
+  animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+  filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.7));
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.3); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.result-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+/* Animated score ring */
+.score-ring-wrap {
+  margin: 28px auto;
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.score-ring-wrap svg {
+  position: absolute;
+  top: 0; left: 0;
+  transform: rotate(-90deg);
+}
+
+.score-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 8;
+}
+
+.score-ring-arc {
+  fill: none;
+  stroke: url(#scoreGrad);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 345.6;   /* 2π × 55 */
+  stroke-dashoffset: 345.6;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.6));
+}
+
+/* Number inside score ring */
+.score-num-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-big {
+  font-family: 'Orbitron', monospace;
+  font-size: 2.4rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.score-of {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+/* Pass / Fail message pill */
+.result-msg {
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 14px 28px;
+  border-radius: 14px;
+  margin: 0 auto 28px;
+  display: inline-block;
+}
+
+.result-msg.pass {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #86efac;
+  box-shadow: var(--glow-green);
+}
+
+.result-msg.fail {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  box-shadow: var(--glow-red);
+}
+
+/* Stat boxes row */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 20px;
+  min-width: 88px;
+}
+
+.stat-val {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-val.green { color: var(--green); }
+.stat-val.red   { color: var(--red); }
+.stat-val.gold  { color: var(--gold); }
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* Restart button */
+.restart-btn {
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  color: #fff;
+  border: none;
+  padding: 15px 44px;
+  border-radius: 14px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(59, 130, 246, 0.4);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.restart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.55);
+}
+
+.restart-btn:active {
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .quiz-card { padding: 26px 20px 30px; }
+  .options-grid { grid-template-columns: 1fr; }
+  .quiz-header h1 { font-size: 1.3rem; }
+  .stats-row { gap: 10px; }
+  .stat-box { padding: 12px 14px; min-width: 72px; }
+}
